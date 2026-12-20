@@ -4,6 +4,7 @@ export type {
   ApplicationTask,
   EligibilityResult,
   EligibilityStatus,
+  ProfileInput,
   Scholarship,
   ScholarshipApplicationCase,
   ScholarshipRequirement,

@@ -3,12 +3,251 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* Existing app workspace tokens */
+    --sp-canvas: #faf8f4;
+    --sp-surface: #ffffff;
+    --sp-obsidian: #0b0f0e;
+    --sp-jade: #157455;
+    --sp-champagne: #b8924c;
+
+    /* Quiet-luxury landing palette tokens */
+    --lp-ivory: #f6f1e7;
+    --lp-paper: #fbf8f2;
+    --lp-sand: #e8e0cf;
+    --lp-ink: #0d1210;
+    --lp-forest: #14201b;
+    --lp-moss: #24362f;
+
+    --lp-text-ivory: #14201b;
+    --lp-text-ivory-muted: #5e6a63;
+    --lp-text-ink: #efe9db;
+    --lp-text-ink-muted: #8fa096;
+
+    --lp-gold: #c8a15a;
+    --lp-gold-bright: #e3c98a;
+    --lp-gold-deep: #9c7a3c;
+
+    --lp-satisfied: #6fae8e;
+    --lp-warning: #d9a441;
+    --lp-blocker: #c8553d;
+  }
+
   html,
   body {
     height: 100%;
+    overflow-x: clip;
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply bg-ivory-50 font-sans text-ink-950 antialiased selection:bg-jade-100 selection:text-jade-900;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+}
+
+/* Landing page typography & surfaces */
+.lp-root {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  background-color: var(--lp-ink);
+  color: var(--lp-text-ink);
+}
+
+.lp-root ::selection {
+  background-color: rgba(200, 161, 90, 0.28);
+  color: inherit;
+}
+
+.lp-serif {
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
+.lp-numerals {
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-eyebrow {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* 3% subtle film grain over dark sections */
+.lp-grain {
+  position: relative;
+}
+
+.lp-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 240px 240px;
+}
+
+.lp-surface-dark {
+  background-color: rgba(20, 32, 27, 0.72);
+  border: 1px solid rgba(239, 233, 219, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 32px 80px -36px rgba(0, 0, 0, 0.65);
+}
+
+.lp-surface-light {
+  background-color: var(--lp-paper);
+  border: 1px solid rgba(20, 32, 27, 0.11);
+  box-shadow: 0 32px 72px -40px rgba(13, 18, 16, 0.16);
+}
+
+/* Slow editorial marquee */
+@keyframes lp-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.lp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: lp-marquee 42s linear infinite;
+}
+
+.lp-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Slow sine float for floating hero cards */
+@keyframes lp-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.lp-float-slow {
+  animation: lp-float 7.5s ease-in-out infinite;
+}
+
+.lp-float-delayed {
+  animation: lp-float 8.5s ease-in-out -3.2s infinite;
+}
+
+/* Scroll indicator hairline */
+@keyframes lp-scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.lp-scroll-line {
+  animation: lp-scroll-line 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Soft gold completion sheen */
+@keyframes lp-sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.lp-sheen {
+  animation: lp-sheen 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom cursor active state on desktop landing */
+@media (pointer: fine) and (min-width: 1024px) {
+  .lp-custom-cursor-active,
+  .lp-custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Existing app workspace utilities preserved */
+@layer utilities {
+  .bg-editorial-grid {
+    background-image: radial-gradient(
+      rgba(17, 22, 20, 0.08) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  .bg-obsidian-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .sp-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(230, 224, 212, 0.45) 0%,
+      rgba(250, 248, 244, 0.92) 45%,
+      rgba(230, 224, 212, 0.45) 100%
+    );
+    background-size: 200% 100%;
+  }
+
+  .sp-shimmer-dark {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.12) 45%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+    background-size: 200% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .lp-custom-cursor-active,
+  .lp-custom-cursor-active * {
+    cursor: auto !important;
   }
 }

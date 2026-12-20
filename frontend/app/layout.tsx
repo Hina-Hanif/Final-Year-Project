@@ -1,14 +1,32 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { RouteCurtainProvider } from "@/components/landing/RouteCurtain";
 import { AppShell } from "@/components/layout/AppShell";
 
 import "./globals.css";
 
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "ScholarshipPilot | AI-Powered International Scholarship Decision Support",
+  title:
+    "ScholarshipPilot AI | Agentic Scholarship Application Management & Readiness",
   description:
-    "Frontend foundation for ScholarshipPilot AI, an agentic international scholarship application readiness and decision-support platform.",
+    "Search is only the first step. ScholarshipPilot AI manages everything after — from source-grounded eligibility to document mapping, task planning, and final verification.",
 };
 
 interface RootLayoutProps {
@@ -17,9 +35,14 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${manrope.variable}`}
+    >
       <body>
-        <AppShell>{children}</AppShell>
+        <RouteCurtainProvider>
+          <AppShell>{children}</AppShell>
+        </RouteCurtainProvider>
       </body>
     </html>
   );

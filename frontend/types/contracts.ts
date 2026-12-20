@@ -32,6 +32,22 @@ export interface SourceEvidence {
   is_official?: boolean;
 }
 
+export interface ProfileInput {
+  student_id?: string | null;
+  degree: string | null;
+  program: string | null;
+  semester: number | null;
+  cgpa: number | null;
+  field_of_study: string | null;
+  university: string | null;
+  nationality: string | null;
+  domicile: string | null;
+  location: string | null;
+  financial_info: Record<string, unknown> | null;
+  target_scholarship_field: string | null;
+  preferences: Record<string, unknown> | null;
+}
+
 export interface StudentProfile {
   id?: string | null;
   student_id?: string | null;
